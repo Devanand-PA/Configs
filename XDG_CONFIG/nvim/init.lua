@@ -46,10 +46,14 @@ local keymap = vim.api.nvim_set_keymap
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>") -- remove search highlights
 keymap("n", "T", ":15split | :terminal<CR>", opts) -- open terminal
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+
+vim.keymap.set("n", "<Down>", "gj", { desc = "Move down a screen line" })
+vim.keymap.set("n", "<Up>", "gk", { desc = "Move up a screen line" })
 keymap("n", "<C-Left>", ":vertical resize +3<CR>", opts)
 keymap("n", "<C-Right>", ":vertical resize -3<CR>", opts)
 keymap("n", "<C-Up>", ":resize +3<CR>", opts)
 keymap("n", "<C-Down>", ":resize -3<CR>", opts)
+
 
 -- keymap("n", "qr", "q", opts)
 -- keymap("n", "q", "", opts)
@@ -182,7 +186,7 @@ vim.diagnostic.config({
 require("lualine").setup({
 				options = {
 					icons_enabled = true,
-					theme = "tokyonight",
+					theme = "codedark",
 					-- theme = "catppuccin",
 					-- theme = "tokyonight"
 				},
@@ -234,5 +238,21 @@ require("tokyonight").setup({
 
 
 })
+
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+    callback = function()
+        if vim.fn.line("'\"") > 0 then
+            vim.cmd("silent! loadview")
+        end
+    end
+})
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+    callback = function()
+        vim.cmd("silent! mkview")
+    end,
+})
+
 
 vim.cmd.colorscheme("tokyonight")
